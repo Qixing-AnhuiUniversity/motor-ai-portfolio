@@ -981,11 +981,13 @@
         <span>Dr. Xing Qi, Ph.D.</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#sim-mtpa">IPMSM MTPA</a>
+        <a href="#sim-mtpa">MTPA</a>
         <a href="#sim-multiphase">Multiphase AC</a>
-        <a href="#sim-vnif">VNiForest AI</a>
-        <a href="#sim-rl">RL Motor Opt</a>
-        <a href="#publications">Publications (14)</a>
+        <a href="#sim-vnif">VNiForest</a>
+        <a href="#sim-rl">RL Motor</a>
+        <a href="#sim-hvac">HVAC MPC</a>
+        <a href="#industry">Industry</a>
+        <a href="#publications">Papers (14)</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="status-pill" title="Remote, Asynchronous-First | 20:00–22:30 UTC+8 overlap">
@@ -1011,28 +1013,28 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#sim-mtpa" class="btn btn-primary">Explore 4 Live Simulators &darr;</a>
-        <a href="https://scholar.google.com/citations?user=-PQXfWoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Scholar Profile &#8599;</a>
+        <a href="#sim-mtpa" class="btn btn-primary">Explore 5 Live Simulators &darr;</a>
+        <a href="#industry" class="btn btn-secondary">Industry Track Record (128+ Facilities)</a>
+        <a href="https://scholar.google.com/citations?user=-PQXfWoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Scholar &#8599;</a>
         <a href="#publications" class="btn btn-secondary">14 Peer-Reviewed Papers (DOI)</a>
-        <a href="#contact" class="btn btn-secondary">Book 5-Hr Paid Diagnostic</a>
       </div>
 
       <div class="metrics-strip">
         <div class="metric-box">
           <div class="metric-value cyan">15+ yrs</div>
-          <div class="metric-label">Motor Drives, Control &amp; Applied AI R&amp;D</div>
+          <div class="metric-label">Motor Drives, Control &amp; Industrial AI R&amp;D</div>
         </div>
         <div class="metric-box">
           <div class="metric-value">8 SCI &middot; 14 Total</div>
           <div class="metric-label">5&times; IEEE TIE, 1&times; IEEE TEC, 2&times; EAAI + 6 EI</div>
         </div>
         <div class="metric-box">
-          <div class="metric-value emerald">85&ndash;90%</div>
-          <div class="metric-label">IPMSM Bench Calibration Time Reduction</div>
+          <div class="metric-value emerald">128 Live Sites</div>
+          <div class="metric-label">Production LightGBM-MPC HVAC Control</div>
         </div>
         <div class="metric-box">
-          <div class="metric-value amber">Sungrow</div>
-          <div class="metric-label">Tier-1 Industrial Motor-Controller R&amp;D Partner</div>
+          <div class="metric-value amber">Sungrow &amp; AI</div>
+          <div class="metric-label">Tier-1 Motor Drives &amp; Energy Optimization</div>
         </div>
       </div>
     </section>
@@ -1656,6 +1658,219 @@
             <div class="insight-bar" id="rl-insight">
               <strong>Engineering Takeaway:</strong> Notice that when i<sub>sq</sub> &gt; i<sub>sd</sub>, maximum torque does NOT occur at the physical hot resistance R<sub>r</sub>, but at a purposefully shifted effective R<sub>r</sub>* that rebalances flux- and torque-producing current components to minimize copper &amp; iron losses &mdash; discovered automatically by RL with zero motor model required.
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator 5: Production Data-Center Fluorine-Pump HVAC Group-Control MPC (NDA-Anonymized) -->
+    <section id="sim-hvac" style="padding-top: 8px;">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Live Numerical Demonstrator 05 &middot; Production Industrial AI &amp; Energy Optimization</div>
+          <h2 class="section-title">Data-Center Multi-Unit Fluorine-Pump HVAC Group-Control MPC</h2>
+          <p class="section-sub">
+            Anonymized interactive twin of a production <strong>LightGBM + Multi-Horizon MPC (15&ndash;60 min)</strong> cooling optimization system scaled across <strong>128 live telecom &amp; data-center equipment rooms</strong> (46 distributed Docker/Celery workers, 6&ndash;8 s control cycle). Jointly optimizes multi-unit temperature setpoints, indoor fan-speed envelopes, and fluorine-pump free-cooling transitions under hard thermal safety guardrails, deterministic alternating stepped-cooling overrides, and 180-minute anti-rebound locks.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <h3>
+              Constrained LightGBM-MPC Cooling Optimizer &amp; Safety Fail-Safes
+              <span class="badge badge-live">128 Live Production Sites</span>
+              <span class="badge badge-amber">54/54 Offline Tests Pass</span>
+            </h3>
+            <div class="sim-cite">
+              Industrial deployment: Zhongke Yunlu AI &mdash; Multi-unit precision HVAC energy optimization (NDA-anonymized physics &amp; guardrail architecture).
+            </div>
+          </div>
+          <div class="preset-row" id="hvac-presets">
+            <button class="preset-btn active" data-preset="transition">Transition Season (Free-Cooling)</button>
+            <button class="preset-btn" data-preset="heatwave">Summer Heatwave (Alarm Override)</button>
+            <button class="preset-btn" data-preset="winter">Winter Cold (Max Fluorine Pump)</button>
+            <button class="preset-btn" data-preset="surge">IT Rack Load Surge</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <!-- Controls -->
+          <div class="controls-pane">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="hvac-tout">Mean Outdoor Temp (T<sub>out</sub>)</label>
+                <span class="control-val" id="val-hvac-tout">10.0 &deg;C</span>
+              </div>
+              <input type="range" id="hvac-tout" min="-5" max="36" step="1" value="10" />
+              <div class="control-hint">When T<sub>ret</sub> &minus; T<sub>out</sub> &ge; 17.8 &deg;C, units switch to high-efficiency fluorine-pump free cooling.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="hvac-load">IT Rack Heat Load</label>
+                <span class="control-val" id="val-hvac-load">70%</span>
+              </div>
+              <input type="range" id="hvac-load" min="35" max="100" step="5" value="70" />
+              <div class="control-hint">Simulates server-room thermal load plus afternoon peak diurnal surge.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="hvac-twarn">Hard Alarm Threshold (T<sub>warn</sub>)</label>
+                <span class="control-val" id="val-hvac-twarn">31.5 &deg;C</span>
+              </div>
+              <input type="range" id="hvac-twarn" min="27.5" max="33.0" step="0.5" value="31.5" />
+              <div class="control-hint">Triggers deterministic standby wake-up &harr; active &minus;1 &deg;C alternating stepped cooling.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="hvac-fanmax">Indoor Fan Upper Envelope</label>
+                <span class="control-val" id="val-hvac-fanmax">75%</span>
+              </div>
+              <input type="range" id="hvac-fanmax" min="65" max="85" step="1" value="75" />
+              <div class="control-hint">Strict device action-range clipping for fan power vs. airflow heat rejection.</div>
+            </div>
+
+            <label class="toggle-row">
+              <span>Enable Stepped-Cooling &amp; 180-min Anti-Rebound Lock</span>
+              <input type="checkbox" id="hvac-safety" checked />
+            </label>
+
+            <div class="formula-box">
+              <strong>Constrained Group-Control MPC</strong>
+              min<sub>u<sub>t</sub>&isin;A<sub>valid</sub></sub> &Sigma;<sub>h=1..4</sub> P&#770;<sub>LGBM</sub>(x<sub>t</sub>, u<sub>t</sub>, h) + &rho;&middot;max(0, T&#770;<sub>max</sub> &minus; T<sub>soft</sub>)<sup>2</sup><br/>
+              s.t. T<sub>set</sub> &isin; [min, max], &Delta;T<sub>ret&minus;out</sub> &ge; 17.8&deg;C &rArr; Fluorine Pump
+            </div>
+          </div>
+
+          <!-- Visualizations -->
+          <div class="viz-pane">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-title">24h Cooling Energy Saved</div>
+                <div class="kpi-num" id="kpi-hvac-saved" style="color: var(--accent-emerald);">24.6%</div>
+                <div class="kpi-sub" id="kpi-hvac-kwh">142 kWh saved / day / room</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Fluorine-Pump Duty</div>
+                <div class="kpi-num" id="kpi-hvac-fp" style="color: var(--accent-cyan);">68.8%</div>
+                <div class="kpi-sub">vs 29.2% fixed baseline</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Peak Room Temp / Limit</div>
+                <div class="kpi-num" id="kpi-hvac-peak" style="color: var(--accent-amber);">30.4 &deg;C</div>
+                <div class="kpi-sub" id="kpi-hvac-viol">0 hard alarm violations</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Production Control Cycle</div>
+                <div class="kpi-num" style="color: var(--accent-emerald);">6&ndash;8 s</div>
+                <div class="kpi-sub">128 rooms &middot; 46 Celery workers</div>
+              </div>
+            </div>
+
+            <div class="plots-grid">
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">24h Thermal Trajectory &amp; Safety Guardrail Envelope</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>LGBM-MPC Temp</span>
+                    <span class="legend-item"><span class="swatch dashed" style="color:#94a3b8;"></span>Fixed Baseline</span>
+                    <span class="legend-item"><span class="swatch dashed" style="color:#fb7185;"></span>T<sub>warn</sub> Limit</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-hvac-temp"></canvas>
+                  <div class="hover-readout" id="tooltip-hvac"></div>
+                </div>
+              </div>
+
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">24h Cooling Power (kW) &amp; Fluorine-Pump Free-Cooling Bands</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#fb7185;"></span>Fixed Baseline</span>
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>LGBM-MPC</span>
+                    <span class="legend-item"><span class="swatch" style="background:rgba(45,212,191,0.45);"></span>Fluorine Pump</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-hvac-power"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-bar" id="hvac-insight">
+              <strong>Engineering Takeaway:</strong> By predicting 15&ndash;60 min thermal dynamics with LightGBM and raising setpoints safely within the soft thermal margin, the controller expands fluorine-pump free-cooling hours (cut power ~65% vs. compressor) while deterministic stepped-cooling overrides and 180-min anti-rebound locks guarantee zero runaway alarms across 128 live rooms.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Industrial R&D Track Record -->
+    <section id="industry">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Production Deployments &amp; Enterprise R&amp;D</div>
+          <h2 class="section-title">Industrial Track Record (Motor Drives, HVAC AI &amp; Time-Series)</h2>
+          <p class="section-sub">
+            Beyond academic publishing, my control, optimization, and anomaly-detection algorithms run in real industrial hardware and large-scale distributed infrastructure under client NDA.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-live">128 Live Sites</span>
+            <span class="badge badge-ieee">Production MLOps</span>
+          </div>
+          <h4>Zhongke Yunlu AI &mdash; Industrial HVAC Energy Optimization</h4>
+          <p>
+            Architected and scaled a production <strong>LightGBM + Multi-Horizon MPC</strong> group-control engine across <strong>128 live telecom/data-center rooms</strong> (46 distributed Docker/Celery workers, Redis, TDengine, PostgreSQL). Jointly optimizes multi-unit setpoints, fan-speed bounds, and fluorine-pump free cooling with active exploration (<code>LGBMExplorer</code>), deterministic stepped-cooling overrides, 180-min anti-rebound locks, and a 54-case automated offline test suite.
+          </p>
+          <div class="tag-list">
+            <span class="skill-tag">LightGBM / MPC</span>
+            <span class="skill-tag">Docker / Celery / Redis</span>
+            <span class="skill-tag">TDengine / PostgreSQL</span>
+            <span class="skill-tag">Safety Guardrails</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-amber">Global Tier-1</span>
+            <span class="badge badge-ieee">Clean Energy &amp; Drives</span>
+          </div>
+          <h4>Sungrow Power Supply &mdash; Motor-Controller R&amp;D Consulting</h4>
+          <p>
+            Delivered high-fidelity electric-machine control modeling, MATLAB/Simulink dynamic simulation, parameter sensitivity analysis (magnetic saturation &amp; thermal drift), and algorithm benchmarking for industrial motor-controller applications, bridging simulation accuracy directly to dynamometer hardware performance.
+          </p>
+          <div class="tag-list">
+            <span class="skill-tag">MATLAB / Simulink</span>
+            <span class="skill-tag">PMSM / IPMSM / IM</span>
+            <span class="skill-tag">FOC / MTPA / MTPV</span>
+            <span class="skill-tag">Sensitivity Analysis</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-ieee">Time-Series &amp; GNN</span>
+            <span class="badge badge-live">Smart Campus</span>
+          </div>
+          <h4>Anhui Taohuadao IT &mdash; Operational Time-Series &amp; Graph Analytics</h4>
+          <p>
+            Built production Python/MATLAB data-mining and pattern-discovery pipelines over multi-sensor smart-campus operational streams to detect anomalous energy usage, automate facility decisions, and model temporal relational dynamics (Dynamic Graph Neural Networks presented at <em>CSEI 2023</em>).
+          </p>
+          <div class="tag-list">
+            <span class="skill-tag">Python / PyTorch</span>
+            <span class="skill-tag">Anomaly Detection</span>
+            <span class="skill-tag">Dynamic GNN</span>
+            <span class="skill-tag">Facility Analytics</span>
           </div>
         </div>
       </div>
@@ -4330,6 +4545,411 @@
       });
     });
 
+    /* =========================================================================
+       DEMO 5: Data-Center Multi-Unit Fluorine-Pump HVAC Group-Control MPC
+       ========================================================================= */
+    const hvacState = {
+      tOutMean: 10,
+      itLoadPct: 70,
+      tWarn: 31.5,
+      fanMaxPct: 75,
+      safetyOn: true,
+      lastResult: null,
+      hoverIdx: null
+    };
+
+    function solveHVAC() {
+      // 96 quarter-hour steps = 24 hours (matches RESAMPLE_RULE = '15min' in production!)
+      const N = 96;
+      const dtHrs = 0.25;
+      const tSoft = hvacState.tWarn - 0.5;
+      const fpDeltaT = 17.8; // Exact fluorine-pump free-cooling threshold from production code!
+      const fanScale = (hvacState.fanMaxPct - 65) / 20; // [0, 1]
+
+      const hours = [], tOut = [], loadArr = [];
+      const tBase = [], pBase = [], fpBase = [];
+      const tMpc = [], pMpc = [], fpMpc = [], lockFlag = [], standbyFlag = [];
+
+      let curTBase = 26.5;
+      let curTMpc = 27.5;
+      let raiseLockSteps = 0; // 180 min = 12 steps of 15 min
+      let standbyOn = false;
+      let stableMarginSteps = 0;
+      let alarmViolations = 0;
+
+      for (let i = 0; i < N; i++) {
+        const hr = i * dtHrs;
+        hours.push(hr);
+        // Diurnal outdoor temperature wave (peaks at 15:00)
+        const tout = hvacState.tOutMean + 5.2 * Math.sin(((hr - 9) / 24) * 2 * Math.PI);
+        tOut.push(tout);
+
+        // Diurnal IT rack heat load (peaks midday/evening)
+        const loadFrac = (hvacState.itLoadPct / 100) * (0.86 + 0.22 * Math.sin(((hr - 8) / 24) * 2 * Math.PI) + 0.08 * Math.sin(((hr - 14) / 12) * 2 * Math.PI));
+        const qIT = 26.0 * Math.max(0.3, loadFrac); // kW heat load in room
+        loadArr.push(qIT);
+
+        // --- BASELINE: Fixed conservative setpoint 25.0 C, 4 units fixed 82% fan ---
+        const baseSet = 25.0;
+        const baseNeedsCool = curTBase > baseSet - 0.1;
+        const baseFP = baseNeedsCool && (curTBase - tout >= fpDeltaT);
+        const baseCap = baseFP ? 24.5 : 33.5;
+        const dTBase = (qIT - (baseNeedsCool ? baseCap * Math.min(1, Math.max(0.25, (curTBase - baseSet + 2.5) / 4.2)) : 0) + 0.18 * (tout - curTBase)) * 0.095;
+        curTBase = Math.max(21.5, Math.min(35.0, curTBase + dTBase));
+        // Power: Compressor COP ~ 2.9, Fluorine Pump COP ~ 8.6 + fixed high fan power
+        const baseFanKw = 3.6;
+        const baseCoolKw = baseNeedsCool ? (baseFP ? qIT / 8.5 : qIT / 2.85) : 0.4;
+        const pb = baseFanKw + baseCoolKw;
+        tBase.push(curTBase);
+        pBase.push(pb);
+        fpBase.push(baseFP ? 1 : 0);
+
+        // --- LGBM-MPC GROUP CONTROL + SAFETY GUARDRAILS ---
+        // Optimal MPC setpoint rides safely below T_soft to maximize (T_ret - T_out >= 17.8 C) fluorine-pump window!
+        let mpcSet = Math.min(tSoft - 0.7, Math.max(23.0, tout + fpDeltaT + 0.4));
+        if (mpcSet > tSoft - 0.6) mpcSet = tSoft - 0.6;
+
+        // Predict 60-min ahead temperature trend
+        const predT = curTMpc + (qIT - 23.0 + 0.18 * (tout - curTMpc)) * 0.14;
+
+        // Safety Guardrail Layer (Deterministic alternating stepped cooling + 180-min anti-rebound lock)
+        if (hvacState.safetyOn) {
+          if (curTMpc >= hvacState.tWarn - 0.25 || predT >= hvacState.tWarn + 0.2) {
+            standbyOn = true;
+            raiseLockSteps = 12; // 180 minutes anti-rebound lock
+            stableMarginSteps = 0;
+            mpcSet = Math.max(20.0, curTMpc - 2.2);
+          } else if (raiseLockSteps > 0) {
+            raiseLockSteps -= 1;
+            mpcSet = Math.min(mpcSet, tSoft - 1.6); // Anti-rebound lock prevents premature energy-saving raise
+          }
+          if (standbyOn) {
+            if (hvacState.tWarn - curTMpc >= 1.5) {
+              stableMarginSteps += 1;
+              if (stableMarginSteps >= 6 && raiseLockSteps === 0) { // 90 min continuous margin >= 1.5 C
+                standbyOn = false;
+                stableMarginSteps = 0;
+              }
+            } else {
+              stableMarginSteps = 0;
+            }
+          }
+        } else {
+          // Without safety guardrails, aggressive setpoint pushes closer to alarm limit
+          standbyOn = false;
+          raiseLockSteps = 0;
+          mpcSet = tSoft + 0.45;
+        }
+
+        const mpcNeedsCool = curTMpc > mpcSet - 0.1;
+        const mpcFP = mpcNeedsCool && (curTMpc - tout >= fpDeltaT);
+        const activeCapBase = (mpcFP ? 24.0 : 32.5) * (0.86 + 0.18 * fanScale) + (standbyOn ? 11.5 : 0);
+        const effCool = mpcNeedsCool ? activeCapBase * Math.min(1.05, Math.max(0.28, (curTMpc - mpcSet + 2.2) / 3.8)) : 0;
+        const dTMpc = (qIT - effCool + 0.18 * (tout - curTMpc)) * 0.095;
+        curTMpc = Math.max(20.5, Math.min(36.5, curTMpc + dTMpc));
+        if (curTMpc >= hvacState.tWarn) alarmViolations += 1;
+
+        // Fan power follows cubic affinity law with fan envelope clipping + standby unit overhead
+        const mpcFanKw = (1.75 + 1.55 * Math.pow(0.65 + 0.35 * fanScale, 2.4)) + (standbyOn ? 0.85 : 0);
+        const mpcCoolKw = mpcNeedsCool ? (mpcFP ? effCool / 8.8 : effCool / 3.15) : 0.35;
+        const pm = mpcFanKw + mpcCoolKw;
+
+        tMpc.push(curTMpc);
+        pMpc.push(pm);
+        fpMpc.push(mpcFP ? 1 : 0);
+        lockFlag.push(raiseLockSteps > 0 ? 1 : 0);
+        standbyFlag.push(standbyOn ? 1 : 0);
+      }
+
+      const kwhBase = pBase.reduce((a, b) => a + b, 0) * dtHrs;
+      const kwhMpc = pMpc.reduce((a, b) => a + b, 0) * dtHrs;
+      const savedKwh = Math.max(0, kwhBase - kwhMpc);
+      const savedPct = ((kwhBase - kwhMpc) / Math.max(1e-6, kwhBase)) * 100;
+      const fpMpcPct = (fpMpc.reduce((a, b) => a + b, 0) / N) * 100;
+      const fpBasePct = (fpBase.reduce((a, b) => a + b, 0) / N) * 100;
+      const peakTMpc = Math.max(...tMpc);
+
+      hvacState.lastResult = {
+        N, hours, tOut, tBase, pBase, fpBase, tMpc, pMpc, fpMpc, lockFlag, standbyFlag,
+        kwhBase, kwhMpc, savedKwh, savedPct, fpMpcPct, fpBasePct, peakTMpc, alarmViolations
+      };
+
+      document.getElementById('kpi-hvac-saved').textContent = savedPct.toFixed(1) + '%';
+      document.getElementById('kpi-hvac-kwh').textContent = `${savedKwh.toFixed(0)} kWh saved / day / room`;
+      document.getElementById('kpi-hvac-fp').textContent = fpMpcPct.toFixed(1) + '%';
+      document.querySelector('#sim-hvac .kpi-card:nth-child(2) .kpi-sub').textContent = `vs ${fpBasePct.toFixed(1)}% fixed baseline`;
+      document.getElementById('kpi-hvac-peak').textContent = peakTMpc.toFixed(1) + ' °C';
+      document.getElementById('kpi-hvac-viol').textContent = alarmViolations === 0
+        ? '0 hard alarm violations'
+        : `${alarmViolations} steps above T_warn!`;
+      document.getElementById('kpi-hvac-viol').style.color = alarmViolations === 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+
+      document.getElementById('hvac-insight').innerHTML =
+        `<strong>Engineering Takeaway:</strong> At mean outdoor <strong>${hvacState.tOutMean.toFixed(0)}&deg;C</strong> and <strong>${hvacState.itLoadPct}%</strong> IT rack load, LightGBM-MPC shifts fluorine-pump free-cooling utilization from <strong>${fpBasePct.toFixed(1)}% &rarr; ${fpMpcPct.toFixed(1)}%</strong>, saving <strong>${savedPct.toFixed(1)}% (${savedKwh.toFixed(0)} kWh/day per room)</strong>. ${hvacState.safetyOn ? (alarmViolations === 0 ? 'Deterministic stepped-cooling &amp; 180-min anti-rebound guardrails maintain <strong>0 hard thermal violations</strong>.' : 'Standby stepped-cooling actively caps peak excursion under extreme heatwave stress.') : '<strong>Warning:</strong> With safety guardrails disabled, aggressive energy-saving setpoints risk breaching T<sub>warn</sub>!'}`;
+
+      drawHVACTemp();
+      drawHVACPower();
+    }
+
+    function drawHVACTemp() {
+      const canvas = document.getElementById('canvas-hvac-temp');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const res = hvacState.lastResult;
+      if (!res) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 44, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      const tMin = 18, tMax = 35;
+      const toX = idx => pad.l + (idx / (res.N - 1)) * pw;
+      const toY = t => pad.t + ph - ((Math.max(tMin, Math.min(tMax, t)) - tMin) / (tMax - tMin)) * ph;
+
+      // Highlight anti-rebound lock / standby override spans
+      for (let i = 0; i < res.N; i++) {
+        if (res.standbyFlag[i] || res.lockFlag[i]) {
+          ctx.fillStyle = res.standbyFlag[i] ? 'rgba(251, 191, 36, 0.14)' : 'rgba(56, 189, 248, 0.08)';
+          ctx.fillRect(toX(i), pad.t, pw / res.N + 1, ph);
+        }
+      }
+
+      // Grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+      ctx.lineWidth = 1;
+      [20, 24, 28, 32].forEach(v => {
+        const y = toY(v);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      });
+
+      // Hard alarm threshold T_warn (dashed rose)
+      const yWarn = toY(hvacState.tWarn);
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath(); ctx.moveTo(pad.l, yWarn); ctx.lineTo(pad.l + pw, yWarn); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '600 9.5px Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`T_warn ${hvacState.tWarn.toFixed(1)}°C`, pad.l + pw - 4, yWarn - 4);
+
+      // Fixed baseline temp (dashed slate)
+      ctx.beginPath();
+      res.tBase.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.72)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // LGBM-MPC room temp (solid emerald)
+      ctx.beginPath();
+      res.tMpc.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+
+      // Hover guide
+      if (hvacState.hoverIdx !== null) {
+        const hx = toX(hvacState.hoverIdx);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+      ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px Consolas, monospace';
+      ctx.textAlign = 'right';
+      [20, 24, 28, 32].forEach(v => {
+        ctx.fillText(v + '°', pad.l - 5, toY(v) + 3);
+      });
+      ctx.textAlign = 'center';
+      [0, 6, 12, 18, 24].forEach(hr => {
+        const idx = Math.min(res.N - 1, Math.round(hr * 4));
+        ctx.fillText(String(hr).padStart(2, '0') + ':00', toX(idx), h - 10);
+      });
+    }
+
+    function drawHVACPower() {
+      const canvas = document.getElementById('canvas-hvac-power');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const res = hvacState.lastResult;
+      if (!res) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const pad = { l: 44, r: 14, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      const maxP = Math.max(12, ...res.pBase, ...res.pMpc) * 1.15;
+      const toX = idx => pad.l + (idx / (res.N - 1)) * pw;
+      const toY = p => pad.t + ph - (p / maxP) * ph;
+
+      // Shade fluorine-pump free-cooling windows (teal translucent band)
+      for (let i = 0; i < res.N; i++) {
+        if (res.fpMpc[i]) {
+          ctx.fillStyle = 'rgba(45, 212, 191, 0.14)';
+          ctx.fillRect(toX(i), pad.t, pw / res.N + 1, ph);
+        }
+      }
+
+      // Grid
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+      ctx.lineWidth = 1;
+      for (let k = 0; k <= 4; k++) {
+        const y = pad.t + (k / 4) * ph;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      }
+
+      // Shaded power savings area between Baseline and LGBM-MPC
+      ctx.beginPath();
+      res.pBase.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      for (let i = res.N - 1; i >= 0; i--) {
+        ctx.lineTo(toX(i), toY(res.pMpc[i]));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.fill();
+
+      // Baseline power (rose)
+      ctx.beginPath();
+      res.pBase.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
+
+      // LGBM-MPC power (cyan)
+      ctx.beginPath();
+      res.pMpc.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.3;
+      ctx.stroke();
+
+      if (hvacState.hoverIdx !== null) {
+        const hx = toX(hvacState.hoverIdx);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+      ctx.strokeRect(pad.l, pad.t, pw, ph);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px Consolas, monospace';
+      ctx.textAlign = 'right';
+      for (let k = 0; k <= 4; k++) {
+        ctx.fillText((maxP * (1 - k / 4)).toFixed(0) + 'kW', pad.l - 4, pad.t + (k / 4) * ph + 3);
+      }
+      ctx.textAlign = 'center';
+      [0, 6, 12, 18, 24].forEach(hr => {
+        const idx = Math.min(res.N - 1, Math.round(hr * 4));
+        ctx.fillText(String(hr).padStart(2, '0') + ':00', toX(idx), h - 10);
+      });
+    }
+
+    const hvacCanvas = document.getElementById('canvas-hvac-temp');
+    const hvacTip = document.getElementById('tooltip-hvac');
+    hvacCanvas.addEventListener('mousemove', e => {
+      const res = hvacState.lastResult;
+      if (!res) return;
+      const rect = hvacCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const pad = { l: 44, r: 14 };
+      const pw = rect.width - pad.l - pad.r;
+      if (x < pad.l || x > pad.l + pw) {
+        hvacState.hoverIdx = null;
+        hvacTip.classList.remove('visible');
+        drawHVACTemp();
+        drawHVACPower();
+        return;
+      }
+      const idx = Math.max(0, Math.min(res.N - 1, Math.round(((x - pad.l) / pw) * (res.N - 1))));
+      hvacState.hoverIdx = idx;
+      const hr = Math.floor(res.hours[idx]);
+      const mn = Math.round((res.hours[idx] - hr) * 60);
+      hvacTip.innerHTML =
+        `${String(hr).padStart(2,'0')}:${String(mn).padStart(2,'0')} | T<sub>out</sub>: ${res.tOut[idx].toFixed(1)}&deg;C<br/>` +
+        `MPC: ${res.tMpc[idx].toFixed(1)}&deg;C (${res.pMpc[idx].toFixed(1)} kW)<br/>` +
+        `Mode: ${res.fpMpc[idx] ? 'Fluorine Pump' : 'Compressor'}${res.standbyFlag[idx] ? ' + Standby' : ''}`;
+      hvacTip.classList.add('visible');
+      drawHVACTemp();
+      drawHVACPower();
+    });
+    hvacCanvas.addEventListener('mouseleave', () => {
+      hvacState.hoverIdx = null;
+      hvacTip.classList.remove('visible');
+      drawHVACTemp();
+      drawHVACPower();
+    });
+
+    function syncHVACControls() {
+      document.getElementById('hvac-tout').value = hvacState.tOutMean;
+      document.getElementById('val-hvac-tout').textContent = hvacState.tOutMean.toFixed(1) + ' °C';
+      document.getElementById('hvac-load').value = hvacState.itLoadPct;
+      document.getElementById('val-hvac-load').textContent = hvacState.itLoadPct + '%';
+      document.getElementById('hvac-twarn').value = hvacState.tWarn;
+      document.getElementById('val-hvac-twarn').textContent = hvacState.tWarn.toFixed(1) + ' °C';
+      document.getElementById('hvac-fanmax').value = hvacState.fanMaxPct;
+      document.getElementById('val-hvac-fanmax').textContent = hvacState.fanMaxPct + '%';
+      document.getElementById('hvac-safety').checked = hvacState.safetyOn;
+      solveHVAC();
+    }
+
+    ['hvac-tout', 'hvac-load', 'hvac-twarn', 'hvac-fanmax'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        clearPresetHighlight('#hvac-presets');
+        const v = parseFloat(e.target.value);
+        if (id === 'hvac-tout') hvacState.tOutMean = v;
+        if (id === 'hvac-load') hvacState.itLoadPct = Math.round(v);
+        if (id === 'hvac-twarn') hvacState.tWarn = v;
+        if (id === 'hvac-fanmax') hvacState.fanMaxPct = Math.round(v);
+        syncHVACControls();
+      });
+    });
+    document.getElementById('hvac-safety').addEventListener('change', e => {
+      hvacState.safetyOn = e.target.checked;
+      syncHVACControls();
+    });
+
+    const hvacPresetMap = {
+      transition: { tOutMean: 10, itLoadPct: 70, tWarn: 31.5, fanMaxPct: 75, safetyOn: true },
+      heatwave:   { tOutMean: 32, itLoadPct: 90, tWarn: 31.0, fanMaxPct: 82, safetyOn: true },
+      winter:     { tOutMean: 2,  itLoadPct: 65, tWarn: 31.5, fanMaxPct: 70, safetyOn: true },
+      surge:      { tOutMean: 16, itLoadPct: 98, tWarn: 31.5, fanMaxPct: 80, safetyOn: true }
+    };
+    document.querySelectorAll('#hvac-presets .preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#hvac-presets .preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.assign(hvacState, hvacPresetMap[btn.dataset.preset]);
+        syncHVACControls();
+      });
+    });
+
     // Copy email button
     document.getElementById('copy-email-btn').addEventListener('click', function () {
       const btn = this;
@@ -4364,6 +4984,8 @@
         drawVNiFStream();
         drawRLCurve();
         drawRLConv();
+        drawHVACTemp();
+        drawHVACPower();
       }, 80);
     });
 
@@ -4372,6 +4994,7 @@
     syncACControls();
     syncVNiFControls();
     syncRLControls();
+    syncHVACControls();
   })();
   </script>
 </body>
