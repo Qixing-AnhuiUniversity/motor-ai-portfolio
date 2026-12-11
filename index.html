@@ -982,12 +982,14 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#sim-mtpa">MTPA</a>
-        <a href="#sim-multiphase">Multiphase AC</a>
+        <a href="#sim-multiphase">Multiphase</a>
         <a href="#sim-vnif">VNiForest</a>
         <a href="#sim-rl">RL Motor</a>
         <a href="#sim-hvac">HVAC MPC</a>
-        <a href="#industry">Industry</a>
-        <a href="#publications">Papers (14)</a>
+        <a href="#sim-vcib">VC-IB</a>
+        <a href="#sim-chiller">Chiller</a>
+        <a href="#opensource">Code</a>
+        <a href="#publications">Papers</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="status-pill" title="Remote, Asynchronous-First | 20:00–22:30 UTC+8 overlap">
@@ -1013,28 +1015,29 @@
       </p>
 
       <div class="hero-actions">
-        <a href="#sim-mtpa" class="btn btn-primary">Explore 5 Live Simulators &darr;</a>
-        <a href="#industry" class="btn btn-secondary">Industry Track Record (128+ Facilities)</a>
+        <a href="#sim-mtpa" class="btn btn-primary">Explore 7 Live Simulators &darr;</a>
+        <a href="#industry" class="btn btn-secondary">Industry Track Record (128+ Sites)</a>
+        <a href="#opensource" class="btn btn-secondary">Open-Source Code (5 Repos)</a>
         <a href="https://scholar.google.com/citations?user=-PQXfWoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Scholar &#8599;</a>
-        <a href="#publications" class="btn btn-secondary">14 Peer-Reviewed Papers (DOI)</a>
+        <a href="#publications" class="btn btn-secondary">14 Verified DOIs</a>
       </div>
 
       <div class="metrics-strip">
         <div class="metric-box">
-          <div class="metric-value cyan">15+ yrs</div>
-          <div class="metric-label">Motor Drives, Control &amp; Industrial AI R&amp;D</div>
+          <div class="metric-value cyan">7 Simulators</div>
+          <div class="metric-label">14 Live Client-Side Canvases &middot; 15+ yrs R&amp;D</div>
         </div>
         <div class="metric-box">
-          <div class="metric-value">8 SCI &middot; 14 Total</div>
-          <div class="metric-label">5&times; IEEE TIE, 1&times; IEEE TEC, 2&times; EAAI + 6 EI</div>
+          <div class="metric-value">14 DOIs + 1 Preprint</div>
+          <div class="metric-label">5&times; IEEE TIE, 1&times; IEEE TEC, 2&times; EAAI + NASA PHM Flow</div>
         </div>
         <div class="metric-box">
-          <div class="metric-value emerald">128 Live Sites</div>
-          <div class="metric-label">Production LightGBM-MPC HVAC Control</div>
+          <div class="metric-value emerald">128+ Live Sites</div>
+          <div class="metric-label">Fluorine-Pump MPC &amp; Water-Cooled Synergy</div>
         </div>
         <div class="metric-box">
-          <div class="metric-value amber">Sungrow &amp; AI</div>
-          <div class="metric-label">Tier-1 Motor Drives &amp; Energy Optimization</div>
+          <div class="metric-value amber">5 GitHub Repos</div>
+          <div class="metric-label">Sungrow Drives &middot; Open-Source PyTorch/MATLAB</div>
         </div>
       </div>
     </section>
@@ -1810,6 +1813,281 @@
       </div>
     </section>
 
+    <!-- Interactive Simulator 6: Vector Control as a Data Compressor (IEEE TIE 2026) -->
+    <section id="sim-vcib" style="padding-top: 8px;">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Live Numerical Demonstrator 06 &middot; Information Bottleneck &amp; MDL Theory</div>
+          <h2 class="section-title">Vector Control as a Data Compressor (IEEE TIE 2026)</h2>
+          <p class="section-sub">
+            Interactive information-theoretic analyzer for my newly accepted <em>IEEE Transactions on Industrial Electronics</em> paper (Aug. 2026). Demonstrates why Field-Oriented / Vector Control achieves the lowest <strong>Minimum Description Length (MDL = 47.21)</strong> across 7 control paradigms by compressing <em>m</em>-phase sinusoidal AC waveforms into a minimal 2-D DC latent bottleneck <code>Z = [i<sub>d</sub>, i<sub>q</sub>]</code>, and extends seamlessly to sensorless 6-pole-pair spherical motors via <code>OPL-CHD-AE</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <h3>
+              Information Bottleneck Entropy Funnel &amp; MDL Control Paradigm Benchmark
+              <span class="badge badge-ieee">IEEE TIE &middot; Aug. 2026</span>
+              <span class="badge badge-live">Open-Source Repo</span>
+            </h3>
+            <div class="sim-cite">
+              X. Qi*, J. Xu, and W. Cao, <em>IEEE Trans. Ind. Electron.</em>, Accepted Aug. 2026 &mdash;
+              <a href="https://doi.org/10.1109/TIE.2026.3730116" target="_blank" rel="noopener noreferrer">DOI: 10.1109/TIE.2026.3730116 &#8599;</a> &middot;
+              <a href="https://github.com/Qixing-AnhuiUniversity/data_compression_tie" target="_blank" rel="noopener noreferrer">GitHub: data_compression_tie &#8599;</a>
+            </div>
+          </div>
+          <div class="preset-row" id="vcib-presets">
+            <button class="preset-btn active" data-preset="pmsm3">3-Phase PMSM (FOC)</button>
+            <button class="preset-btn" data-preset="multi6">6-Phase Multiphase</button>
+            <button class="preset-btn" data-preset="im_noisy">Noisy IM Drive</button>
+            <button class="preset-btn" data-preset="spherical">Spherical Motor (OPL-CHD)</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <div class="controls-pane">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="vcib-phases">Input AC Phase Count (m)</label>
+                <span class="control-val" id="val-vcib-phases">3 phases</span>
+              </div>
+              <input type="range" id="vcib-phases" min="3" max="9" step="1" value="3" />
+              <div class="control-hint">Higher phase count increases raw waveform entropy h(X) linearly while Park / OPL-CHD compresses into 2-D DC latent space.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="vcib-amp">Peak AC Amplitude / Harmonic Spread (A)</label>
+                <span class="control-val" id="val-vcib-amp">10.0 A</span>
+              </div>
+              <input type="range" id="vcib-amp" min="2.0" max="20.0" step="0.5" value="10.0" />
+              <div class="control-hint">Sets raw sinusoidal input differential entropy h(X) = m &middot; ln(&pi;A / 2).</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="vcib-sigma">Closed-Loop PI Regulation Spread (&sigma;<sub>PI</sub>)</label>
+                <span class="control-val" id="val-vcib-sigma">0.25 A</span>
+              </div>
+              <input type="range" id="vcib-sigma" min="0.05" max="1.50" step="0.05" value="0.25" />
+              <div class="control-hint">Tighter PI current regulation shrinks latent entropy h(Z) = 2 &middot; ln(&pi;e&sigma;<sub>PI</sub><sup>2</sup>) in the synchronous frame.</div>
+            </div>
+
+            <div class="formula-box">
+              <strong>Closed-Form Entropy Compression (Sec. II)</strong>
+              h(X) = m &middot; ln(&pi;A / 2), &nbsp; h(Z) = 2 &middot; ln(&pi;e&sigma;<sub>PI</sub><sup>2</sup>)<br/>
+              MDL(M) = L(M) + L(D | M) &rArr; VC = <strong>47.21</strong> vs RL = <strong>251.80</strong>
+            </div>
+          </div>
+
+          <div class="viz-pane">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-title">Raw Input Entropy h(X)</div>
+                <div class="kpi-num" id="kpi-vcib-hx" style="color: var(--accent-rose);">8.26 nats</div>
+                <div class="kpi-sub" id="kpi-vcib-dim">3-phase AC observation</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Compressed Latent h(Z)</div>
+                <div class="kpi-num" id="kpi-vcib-hz" style="color: var(--accent-cyan);">-1.26 nats</div>
+                <div class="kpi-sub">2-D DC synchronous bottleneck</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Net Entropy Reduction &Delta;h</div>
+                <div class="kpi-num" id="kpi-vcib-dh" style="color: var(--accent-emerald);">9.52 nats</div>
+                <div class="kpi-sub" id="kpi-vcib-cr">1.5&times; spatial compression</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Paper Table I VC MDL</div>
+                <div class="kpi-num" style="color: var(--accent-amber);">47.21</div>
+                <div class="kpi-sub">5.3&times; leaner than RL (251.80)</div>
+              </div>
+            </div>
+
+            <div class="plots-grid">
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">Information Bottleneck Funnel: h(X) &rarr; h(Z) &rarr; Torque Output</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#fb7185;"></span>Raw AC h(X)</span>
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Latent Z=[i<sub>d</sub>,i<sub>q</sub>]</span>
+                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Compression Gain</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-vcib-funnel"></canvas>
+                </div>
+              </div>
+
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">Paper Table I: MDL Complexity Across 7 Control Paradigms</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Vector Control (Min MDL)</span>
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Model-Based</span>
+                    <span class="legend-item"><span class="swatch" style="background:#a78bfa;"></span>Data-Driven / RL</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-vcib-mdl"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-bar" id="vcib-insight">
+              <strong>Engineering Takeaway:</strong> Vector Control is not just a coordinate trick &mdash; mathematically it is a near-optimal physical data compressor (MDL 47.21 vs. DTC 68.58, MPC 91.52, NN 134.50, RL 251.80). Validated on 0.75 kW PMSM, 1.1 kW IM, and sensorless 6-pole-pair spherical motor rotor-angle discovery.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator 7: Water-Cooled Chiller + Terminal Synergy HVAC Optimization (NDA-Anonymized) -->
+    <section id="sim-chiller" style="padding-top: 8px;">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Live Numerical Demonstrator 07 &middot; Coupled Hydraulic-Thermal Plant Optimization</div>
+          <h2 class="section-title">Water-Cooled Chiller + Terminal Valve Synergy Optimizer</h2>
+          <p class="section-sub">
+            Anonymized physics-constrained digital twin of my coupled <strong>Chiller + Cooling Tower + Chilled-Water Pump + Terminal Valve</strong> optimization engine. Jointly searches chilled-water supply temperature (<code>T<sub>chws</sub></code>) and pump differential pressure (<code>0.20&ndash;1.20 bar</code>) while strictly enforcing the <code>27.0&deg;C</code> cabinet hot-spot cap (<code>0.5&deg;C</code> safety margin &rArr; <code>26.5&deg;C</code> target) and <code>&le;90%</code> terminal valve opening ceiling.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-header">
+          <div class="sim-title-group">
+            <h3>
+              Source-Terminal Coupled Plant Dispatch &amp; Hydraulic Guardrails
+              <span class="badge badge-live">NDA-Anonymized Physics</span>
+              <span class="badge badge-amber">Valve &le; 90% &middot; Hot-Spot &le; 26.5&deg;C</span>
+            </h3>
+            <div class="sim-cite">
+              Coupled Chiller-Tower-Pump-Terminal optimization + GPU rack computing-cooling thermal synergy architecture (all site details strictly anonymized).
+            </div>
+          </div>
+          <div class="preset-row" id="chiller-presets">
+            <button class="preset-btn" data-mode="source">Source-Only</button>
+            <button class="preset-btn" data-mode="terminal">Terminal-Feedback</button>
+            <button class="preset-btn active" data-mode="joint">Joint Source-Terminal Opt</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <div class="controls-pane">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="chiller-tchws">Chilled-Water Supply Temp (T<sub>chws</sub>)</label>
+                <span class="control-val" id="val-chiller-tchws">10.5 &deg;C</span>
+              </div>
+              <input type="range" id="chiller-tchws" min="7.0" max="14.0" step="0.5" value="10.5" />
+              <div class="control-hint">Raising T<sub>chws</sub> boosts chiller COP (~2.8%/&deg;C) but requires higher terminal airflow/valve opening to hold cabinet temperature.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="chiller-dp">Chilled-Water Diff. Pressure (&Delta;P)</label>
+                <span class="control-val" id="val-chiller-dp">0.55 bar</span>
+              </div>
+              <input type="range" id="chiller-dp" min="0.20" max="1.20" step="0.05" value="0.55" />
+              <div class="control-hint">Cubic pump affinity law saves pump kW at lower &Delta;P until the most-remote terminal valve hits the 90% hydraulic cap.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="chiller-load">Facility Cooling Load Ratio</label>
+                <span class="control-val" id="val-chiller-load">70%</span>
+              </div>
+              <input type="range" id="chiller-load" min="40" max="100" step="5" value="70" />
+              <div class="control-hint">Total IT/GPU rack cooling demand across 8 hydraulically unbalanced terminal zones.</div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="chiller-twb">Ambient Wet-Bulb Temp (T<sub>wb</sub>)</label>
+                <span class="control-val" id="val-chiller-twb">20.0 &deg;C</span>
+              </div>
+              <input type="range" id="chiller-twb" min="10.0" max="28.0" step="1.0" value="20.0" />
+              <div class="control-hint">Governs cooling-tower condenser approach and chiller lift energy.</div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-chiller-auto" style="width: 100%; margin-top: 2px;">
+              Auto-Optimize (T<sub>chws</sub>, &Delta;P) Under Safety Bounds
+            </button>
+
+            <div class="formula-box">
+              <strong>Coupled Source-Terminal Optimization</strong>
+              min P<sub>chiller</sub> + P<sub>tower</sub> + P<sub>pump</sub>(&Delta;P) + P<sub>fans</sub>(T<sub>chws</sub>)<br/>
+              s.t. max(T<sub>cab,i</sub>) &le; 26.5&deg;C (27.0&deg;C &minus; 0.5&deg;C), &nbsp; max(v<sub>i</sub>) &le; 90%
+            </div>
+          </div>
+
+          <div class="viz-pane">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-title">Total Plant Power</div>
+                <div class="kpi-num" id="kpi-chiller-kw" style="color: var(--accent-cyan);">214.2 kW</div>
+                <div class="kpi-sub" id="kpi-chiller-save">18.4% saved vs fixed baseline</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">System Plant COP</div>
+                <div class="kpi-num" id="kpi-chiller-cop" style="color: var(--accent-emerald);">5.23</div>
+                <div class="kpi-sub">Chiller + Tower + Pump + Fans</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Max Terminal Valve</div>
+                <div class="kpi-num" id="kpi-chiller-valve" style="color: var(--accent-amber);">84.2%</div>
+                <div class="kpi-sub">Hard ceiling: &le; 90.0%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Peak Cabinet Hot-Spot</div>
+                <div class="kpi-num" id="kpi-chiller-tpeak" style="color: var(--accent-emerald);">25.8 &deg;C</div>
+                <div class="kpi-sub" id="kpi-chiller-guard">Safe (&le; 26.5 &deg;C margin)</div>
+              </div>
+            </div>
+
+            <div class="plots-grid">
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">Coupled Power Breakdown (kW): Fixed Baseline vs Active Strategy</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Chiller</span>
+                    <span class="legend-item"><span class="swatch" style="background:#2dd4bf;"></span>Tower</span>
+                    <span class="legend-item"><span class="swatch" style="background:#fbbf24;"></span>Pump</span>
+                    <span class="legend-item"><span class="swatch" style="background:#a78bfa;"></span>Terminal Fans</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-chiller-power"></canvas>
+                </div>
+              </div>
+
+              <div class="plot-box">
+                <div class="plot-header">
+                  <div class="plot-title">8-Zone Terminal Valve Opening (&le;90%) &amp; Cabinet Hot-Spots (&le;27&deg;C)</div>
+                  <div class="plot-legend">
+                    <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Valve %</span>
+                    <span class="legend-item"><span class="swatch" style="background:#34d399;"></span>Cab Temp</span>
+                    <span class="legend-item"><span class="swatch dashed" style="color:#fb7185;"></span>90% / 26.5&deg;C Cap</span>
+                  </div>
+                </div>
+                <div class="canvas-wrap">
+                  <canvas id="canvas-chiller-valves"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-bar" id="chiller-insight">
+              <strong>Engineering Takeaway:</strong> Source-only chiller resets often starve remote terminal zones or waste pump power at fixed 1.0 bar. Joint Source-Terminal optimization co-tunes T<sub>chws</sub> and &Delta;P (0.20&ndash;1.20 bar) right up to the 90% valve and 26.5&deg;C thermal safety boundary, unlocking 14%&ndash;22% whole-plant electricity reduction.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Verified Industrial R&D Track Record -->
     <section id="industry">
       <div class="section-header">
@@ -1826,16 +2104,16 @@
         <div class="info-card">
           <div class="pub-meta" style="margin-bottom:2px;">
             <span class="badge badge-live">128 Live Sites</span>
-            <span class="badge badge-ieee">Production MLOps</span>
+            <span class="badge badge-ieee">Production MPC</span>
           </div>
-          <h4>Zhongke Yunlu AI &mdash; Industrial HVAC Energy Optimization</h4>
+          <h4>Zhongke Yunlu AI &mdash; Precision HVAC &amp; Water-Cooled Synergy</h4>
           <p>
-            Architected and scaled a production <strong>LightGBM + Multi-Horizon MPC</strong> group-control engine across <strong>128 live telecom/data-center rooms</strong> (46 distributed Docker/Celery workers, Redis, TDengine, PostgreSQL). Jointly optimizes multi-unit setpoints, fan-speed bounds, and fluorine-pump free cooling with active exploration (<code>LGBMExplorer</code>), deterministic stepped-cooling overrides, 180-min anti-rebound locks, and a 54-case automated offline test suite.
+            Architected a production <strong>LightGBM + Multi-Horizon MPC</strong> group-control engine across <strong>128 live telecom/data-center rooms</strong> (46 distributed Docker/Celery workers, Redis, TDengine, PostgreSQL) with stepped-cooling fail-safes, 180-min anti-rebound locks, and a 54-case automated offline test suite. Also built coupled <strong>water-cooled chiller + pump + terminal valve</strong> optimization (<code>0.20&ndash;1.20 bar</code>, <code>&le;90%</code> valve cap) and <strong>GPU computing-cooling thermal synergy</strong> models (NDA-anonymized).
           </p>
           <div class="tag-list">
             <span class="skill-tag">LightGBM / MPC</span>
-            <span class="skill-tag">Docker / Celery / Redis</span>
-            <span class="skill-tag">TDengine / PostgreSQL</span>
+            <span class="skill-tag">Chiller + Terminal Synergy</span>
+            <span class="skill-tag">GPU Thermal Co-Opt</span>
             <span class="skill-tag">Safety Guardrails</span>
           </div>
         </div>
@@ -1926,6 +2204,114 @@
             <span class="skill-tag">Energy Optimization</span>
             <span class="skill-tag">Regression Tests</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preprints & Open-Source Research Code -->
+    <section id="opensource">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Reproducible Scientific Code &amp; Active Research</div>
+          <h2 class="section-title">Preprints &amp; Open-Source Repositories (GitHub)</h2>
+          <p class="section-sub">
+            All core research algorithms are backed by clean, reproducible PyTorch and MATLAB repositories on <a href="https://github.com/Qixing-AnhuiUniversity" target="_blank" rel="noopener noreferrer">github.com/Qixing-AnhuiUniversity &#8599;</a>. Active manuscripts under peer review are transparently labeled below.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-card" style="padding: 22px 24px; margin-bottom: 18px; border-color: rgba(56, 189, 248, 0.34);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px;">
+          <div style="flex:1; min-width:260px;">
+            <div class="pub-meta" style="margin-bottom: 6px;">
+              <span class="badge badge-amber">Under Review (EAAI)</span>
+              <span class="badge badge-live">Open-Source PyTorch Code</span>
+              <span class="badge badge-ieee">20 NASA PCoE PHM Tasks</span>
+            </div>
+            <h3 style="font-size: 1.08rem; margin-bottom: 8px; color: var(--text-primary);">
+              Industrial Equipment Degradation Anomaly Detection Based on Multi-scale Conditional Normalizing Flow
+            </h3>
+            <p style="font-size: 0.89rem; color: var(--text-secondary); margin-bottom: 12px;">
+              Combines discrete Haar wavelet multi-scale decomposition with conditional normalizing flows for unsupervised equipment degradation monitoring and unseen-fault time-scale localization across <strong>20 NASA PCoE PHM benchmarks</strong> (C-MAPSS &amp; N-CMAPSS turbofans, IMS/FEMTO bearings, Li-ion batteries, IGBT/MOSFET/capacitors, CFRP, and satellite power systems).
+            </p>
+            <div class="tag-list">
+              <span class="skill-tag" style="color: var(--accent-emerald); border-color: rgba(52,211,153,0.35);">Mean ROC-AUC: 0.965</span>
+              <span class="skill-tag" style="color: var(--accent-cyan); border-color: rgba(56,189,248,0.35);">PR-AUC: 0.933 &middot; F1: 0.890</span>
+              <span class="skill-tag" style="color: var(--accent-amber); border-color: rgba(251,191,36,0.35);">Unseen Time-Scale Loc: 84.44% vs MSR-GAN 55.07%</span>
+              <span class="skill-tag">Haar Wavelet + Normalizing Flow</span>
+            </div>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="https://github.com/Qixing-AnhuiUniversity/Flow_degradation" target="_blank" rel="noopener noreferrer">View Flow_degradation &#8599;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-ieee">IEEE TIE 2026</span>
+            <span class="badge badge-live">Python / MATLAB</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity/data_compression_tie" target="_blank" rel="noopener noreferrer">data_compression_tie &#8599;</a></h4>
+          <p>
+            Official companion code for <em>Vector Control as a Data Compressor</em> (Accepted Aug. 2026): MDL benchmark suite, Matrix Entropy + ENRNN experiments on PMSM/IM, and sensorless spherical-motor OPL-CHD-AE angle discovery.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-amber">Under Review</span>
+            <span class="badge badge-live">PyTorch · PHM</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity/Flow_degradation" target="_blank" rel="noopener noreferrer">Flow_degradation &#8599;</a></h4>
+          <p>
+            Multi-scale Haar-wavelet Conditional Normalizing Flow for industrial equipment degradation anomaly detection and multi-scale fault localization across 20 NASA PCoE PHM datasets.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-ieee">EAAI 2026</span>
+            <span class="badge badge-live">One-Class AD</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity/Virtual-Node-Isolation-Forest" target="_blank" rel="noopener noreferrer">Virtual-Node-Isolation-Forest &#8599;</a></h4>
+          <p>
+            Source code for <em>Virtual Node Isolation Forest (VNiForest)</em>: low-complexity one-class novelty detection correcting split-boundary bias on edge-deployable industrial sensor telemetry.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-ieee">Motor RL</span>
+            <span class="badge badge-amber">DDPG Control</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity/DDPG_motor" target="_blank" rel="noopener noreferrer">DDPG_motor &#8599;</a></h4>
+          <p>
+            Deep Deterministic Policy Gradient (DDPG) reinforcement learning framework for induction motor parameter calibration and maximum-torque lookup-table generation.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-ieee">Benchmarks</span>
+            <span class="badge badge-live">Reproducibility</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity/Paper_Result" target="_blank" rel="noopener noreferrer">Paper_Result &#8599;</a></h4>
+          <p>
+            Curated experimental datasets, verification scripts, and reproducible figure-generation code supporting published IEEE TIE / IEEE TEC motor control and signal processing articles.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="pub-meta" style="margin-bottom:2px;">
+            <span class="badge badge-live">Live Interactive</span>
+            <span class="badge badge-ieee">GitHub Pages</span>
+          </div>
+          <h4><a href="https://github.com/Qixing-AnhuiUniversity" target="_blank" rel="noopener noreferrer">All Public Repositories &#8599;</a></h4>
+          <p>
+            Explore all open-source scientific Python, PyTorch, and MATLAB/Simulink codebases directly on GitHub, plus this zero-backend 7-simulator interactive engineering homepage.
+          </p>
         </div>
       </div>
     </section>
@@ -4971,6 +5357,566 @@
       }
     });
 
+    /* =========================================================================
+       DEMO 06: Vector Control as a Data Compressor (IEEE TIE 2026)
+       ========================================================================= */
+    const vcibState = {
+      phases: 3,
+      amp: 10.0,
+      sigma: 0.25,
+      mode: 'pmsm3',
+      hx: 0,
+      hz: 0,
+      dh: 0
+    };
+
+    const VCIB_MDL_TABLE = [
+      { name: 'VC (FOC)',   mdl: 47.21,  cat: 'vc' },
+      { name: 'DTC',        mdl: 68.58,  cat: 'model' },
+      { name: 'SMC',        mdl: 72.91,  cat: 'model' },
+      { name: 'MPC',        mdl: 91.52,  cat: 'model' },
+      { name: 'ULMPC',      mdl: 117.82, cat: 'model' },
+      { name: 'NN Control', mdl: 134.50, cat: 'data' },
+      { name: 'RL Control', mdl: 251.80, cat: 'data' }
+    ];
+
+    function solveVCIB() {
+      const m = vcibState.phases;
+      const A = vcibState.amp;
+      const s = vcibState.sigma;
+      const hx = m * Math.log((Math.PI * A) / 2.0);
+      const hz = 2.0 * Math.log(Math.PI * Math.E * s * s);
+      const dh = hx - hz;
+      const cr = m / 2.0;
+
+      vcibState.hx = hx;
+      vcibState.hz = hz;
+      vcibState.dh = dh;
+
+      document.getElementById('kpi-vcib-hx').textContent = hx.toFixed(2) + ' nats';
+      document.getElementById('kpi-vcib-dim').textContent = `${m}-phase AC waveform`;
+      document.getElementById('kpi-vcib-hz').textContent = hz.toFixed(2) + ' nats';
+      document.getElementById('kpi-vcib-dh').textContent = (dh >= 0 ? '+' : '') + dh.toFixed(2) + ' nats';
+      document.getElementById('kpi-vcib-cr').textContent = `${cr.toFixed(1)}× spatial (${m}D → 2D)`;
+
+      const modeNote = vcibState.mode === 'spherical'
+        ? 'On a 6-pole-pair spherical motor without an analytical Park matrix, our OPL-CHD-AE discovers the exact 2-D latent angle manifold directly from raw phase signals.'
+        : `Compressing ${m}-phase AC currents (A = ${A.toFixed(1)} A) through Park / OPL-CHD into tight PI-regulated DC coordinates (σ_PI = ${s.toFixed(2)} A) eliminates ${dh.toFixed(2)} nats of redundant carrier entropy — explaining why VC achieves the lowest MDL (47.21 vs RL 251.80).`;
+      document.getElementById('vcib-insight').innerHTML = `<strong>Engineering Takeaway:</strong> ${modeNote}`;
+
+      drawVCIBFunnel();
+      drawVCIBMDL();
+    }
+
+    function drawVCIBFunnel() {
+      const canvas = document.getElementById('canvas-vcib-funnel');
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 24, r: 24, t: 30, b: 32 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+
+      // Subtle grid lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.09)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ch * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+      }
+
+      const midY = pad.t + ch * 0.50;
+      const x1 = pad.l + cw * 0.14;
+      const x2 = pad.l + cw * 0.50;
+      const x3 = pad.l + cw * 0.86;
+
+      // Normalize visual half-heights from entropy
+      const hIn = Math.max(26, Math.min(ch * 0.42, (vcibState.hx / 32.0) * ch * 0.42 + 18));
+      const hMid = Math.max(10, Math.min(hIn * 0.65, ((vcibState.hz + 8.0) / 18.0) * ch * 0.24 + 8));
+      const hOut = Math.max(22, Math.min(ch * 0.34, hMid * 1.45 + 12));
+
+      // Left funnel polygon (Compression X -> Z)
+      const g1 = ctx.createLinearGradient(x1, 0, x2, 0);
+      g1.addColorStop(0, 'rgba(251,113,133,0.34)');
+      g1.addColorStop(1, 'rgba(56,189,248,0.42)');
+      ctx.fillStyle = g1;
+      ctx.beginPath();
+      ctx.moveTo(x1, midY - hIn);
+      ctx.lineTo(x2, midY - hMid);
+      ctx.lineTo(x2, midY + hMid);
+      ctx.lineTo(x1, midY + hIn);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Right funnel polygon (Decoding Z -> X')
+      const g2 = ctx.createLinearGradient(x2, 0, x3, 0);
+      g2.addColorStop(0, 'rgba(56,189,248,0.38)');
+      g2.addColorStop(1, 'rgba(52,211,153,0.34)');
+      ctx.fillStyle = g2;
+      ctx.beginPath();
+      ctx.moveTo(x2, midY - hMid);
+      ctx.lineTo(x3, midY - hOut);
+      ctx.lineTo(x3, midY + hOut);
+      ctx.lineTo(x2, midY + hMid);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(52,211,153,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Vertical stage pillars
+      const stages = [
+        { x: x1, hh: hIn,  color: '#fb7185', top: `Raw ${vcibState.phases}-Phase X`, val: `h(X) = ${vcibState.hx.toFixed(1)}` },
+        { x: x2, hh: hMid, color: '#38bdf8', top: 'Latent Z=[id, iq]', val: `h(Z) = ${vcibState.hz.toFixed(1)}` },
+        { x: x3, hh: hOut, color: '#34d399', top: 'Actuation / T_e',   val: `Δh = ${vcibState.dh.toFixed(1)}` }
+      ];
+      stages.forEach(st => {
+        ctx.fillStyle = st.color;
+        ctx.fillRect(st.x - 5, midY - st.hh, 10, st.hh * 2);
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.textAlign = 'center';
+        ctx.fillText(st.top, st.x, pad.t - 8);
+        ctx.font = '700 11px JetBrains Mono, monospace';
+        ctx.fillStyle = st.color;
+        ctx.fillText(st.val, st.x, h - 10);
+      });
+
+      // Center bottleneck label
+      ctx.font = '600 10px JetBrains Mono, monospace';
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'center';
+      const txLabel = vcibState.mode === 'spherical' ? 'OPL-CHD-AE Encoder' : 'Park / dq Encoder';
+      ctx.fillText(txLabel, (x1 + x2) / 2, midY + 4);
+      ctx.fillText('PI + Inv. Park', (x2 + x3) / 2, midY + 4);
+    }
+
+    function drawVCIBMDL() {
+      const canvas = document.getElementById('canvas-vcib-mdl');
+      if (!canvas) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { l: 82, r: 52, t: 18, b: 26 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const maxMdl = 270;
+      const rowH = ph / VCIB_MDL_TABLE.length;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1;
+      for (let v = 0; v <= 250; v += 50) {
+        const x = pad.l + (v / maxMdl) * pw;
+        ctx.beginPath();
+        ctx.moveTo(x, pad.t);
+        ctx.lineTo(x, h - pad.b);
+        ctx.stroke();
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(v), x, h - 9);
+      }
+
+      VCIB_MDL_TABLE.forEach((item, idx) => {
+        const y = pad.t + idx * rowH + rowH * 0.2;
+        const bh = Math.max(12, rowH * 0.58);
+        // Subtle dynamic modulation of VC bar when user varies sigma_PI
+        const val = item.cat === 'vc'
+          ? Math.max(38, item.mdl + (vcibState.sigma - 0.25) * 14.0)
+          : item.mdl;
+        const bw = (val / maxMdl) * pw;
+
+        ctx.fillStyle = item.cat === 'vc' ? '#34d399' : (item.cat === 'model' ? '#38bdf8' : '#a78bfa');
+        ctx.fillRect(pad.l, y, bw, bh);
+
+        ctx.font = item.cat === 'vc' ? '700 11px Inter, sans-serif' : '500 11px Inter, sans-serif';
+        ctx.fillStyle = item.cat === 'vc' ? '#6ee7b7' : '#cbd5e1';
+        ctx.textAlign = 'right';
+        ctx.fillText(item.name, pad.l - 8, y + bh * 0.72);
+
+        ctx.font = '600 10.5px JetBrains Mono, monospace';
+        ctx.fillStyle = item.cat === 'vc' ? '#34d399' : '#94a3b8';
+        ctx.textAlign = 'left';
+        ctx.fillText(val.toFixed(2), pad.l + bw + 6, y + bh * 0.72);
+      });
+    }
+
+    function syncVCIBControls() {
+      document.getElementById('vcib-phases').value = vcibState.phases;
+      document.getElementById('val-vcib-phases').textContent = `${vcibState.phases} phases`;
+      document.getElementById('vcib-amp').value = vcibState.amp;
+      document.getElementById('val-vcib-amp').textContent = `${vcibState.amp.toFixed(1)} A`;
+      document.getElementById('vcib-sigma').value = vcibState.sigma;
+      document.getElementById('val-vcib-sigma').textContent = `${vcibState.sigma.toFixed(2)} A`;
+      solveVCIB();
+    }
+
+    ['vcib-phases', 'vcib-amp', 'vcib-sigma'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        clearPresetHighlight('#vcib-presets');
+        const v = parseFloat(e.target.value);
+        if (id === 'vcib-phases') vcibState.phases = Math.round(v);
+        if (id === 'vcib-amp') vcibState.amp = v;
+        if (id === 'vcib-sigma') vcibState.sigma = v;
+        vcibState.mode = 'custom';
+        syncVCIBControls();
+      });
+    });
+
+    const vcibPresetMap = {
+      pmsm3:     { phases: 3, amp: 10.0, sigma: 0.25, mode: 'pmsm3' },
+      multi6:    { phases: 6, amp: 12.0, sigma: 0.20, mode: 'multi6' },
+      im_noisy:  { phases: 3, amp: 15.0, sigma: 0.65, mode: 'im_noisy' },
+      spherical: { phases: 6, amp: 9.0,  sigma: 0.18, mode: 'spherical' }
+    };
+    document.querySelectorAll('#vcib-presets .preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vcib-presets .preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.assign(vcibState, vcibPresetMap[btn.dataset.preset]);
+        syncVCIBControls();
+      });
+    });
+
+    /* =========================================================================
+       DEMO 07: Water-Cooled Chiller + Terminal Synergy HVAC Optimizer
+       ========================================================================= */
+    const chillerState = {
+      mode: 'joint',
+      tChws: 10.5,
+      dp: 0.55,
+      loadPct: 70,
+      tWb: 20.0,
+      evalRes: null,
+      baseRes: null
+    };
+
+    // 8 hydraulically unbalanced terminal zones (higher factor = more remote / hotter GPU rack)
+    const CHILLER_ZONES = [
+      { id: 'Z1', resist: 0.72, heat: 0.88 },
+      { id: 'Z2', resist: 0.78, heat: 0.94 },
+      { id: 'Z3', resist: 0.85, heat: 0.98 },
+      { id: 'Z4', resist: 0.90, heat: 1.02 },
+      { id: 'Z5', resist: 0.96, heat: 1.05 },
+      { id: 'Z6', resist: 1.02, heat: 1.08 },
+      { id: 'Z7', resist: 1.09, heat: 1.12 },
+      { id: 'Z8', resist: 1.16, heat: 1.15 }
+    ];
+
+    function evaluateChillerPlant(tChws, dp, loadPct, tWb) {
+      const loadRatio = loadPct / 100.0;
+      const qCoolKw = 1120.0 * loadRatio; // 1.12 MW nominal cooling plant
+
+      // Chiller COP improves ~2.8% per degC rise in T_chws, drops with higher wet-bulb lift
+      const lift = Math.max(8.0, (tWb + 4.5) - tChws);
+      const partLoadFactor = 0.86 + 0.24 * Math.pow(loadRatio - 0.65, 2) * 3.0;
+      const copChiller = Math.max(3.2, Math.min(8.4, (7.9 - 0.135 * (lift - 10.0)) / partLoadFactor));
+      const pChiller = qCoolKw / copChiller;
+
+      // Cooling tower fan power scales with rejected heat & wet-bulb
+      const pTower = (16.0 + 26.0 * Math.pow(loadRatio, 1.55)) * (1.0 + 0.018 * (tWb - 18.0));
+
+      // Chilled-water pump power follows affinity law with differential pressure (0.20 - 1.20 bar)
+      const flowFactor = loadRatio * (1.0 + 0.045 * Math.max(0, tChws - 8.5));
+      const pPump = 34.0 * Math.pow(dp / 0.85, 1.45) * (0.45 + 0.55 * flowFactor);
+
+      // Terminal fans work harder when T_chws increases
+      const fanSpeed = Math.min(1.0, 0.52 + 0.34 * loadRatio + 0.032 * Math.max(0, tChws - 8.0));
+      const pFans = 44.0 * Math.pow(fanSpeed, 2.35);
+
+      // Compute 8-zone valve openings and cabinet hot-spot temperatures
+      const valves = [];
+      const temps = [];
+      CHILLER_ZONES.forEach(z => {
+        const reqFlow = loadRatio * z.heat * (1.0 + 0.068 * Math.max(0, tChws - 8.0));
+        const rawValve = 100.0 * (reqFlow * z.resist) / Math.sqrt(Math.max(0.12, dp) / 0.52);
+        const valve = Math.min(100.0, Math.max(18.0, rawValve));
+        valves.push(valve);
+
+        // If valve saturates (>90% or 100%), zone starves and hot-spot temperature rises sharply
+        const starvePenalty = rawValve > 90.0 ? (rawValve - 90.0) * 0.085 : 0.0;
+        const tCab = 17.6 + 0.48 * tChws + 2.8 * loadRatio * z.heat + starvePenalty;
+        temps.push(tCab);
+      });
+
+      const maxValve = Math.max(...valves);
+      const peakTemp = Math.max(...temps);
+      const totalKw = pChiller + pTower + pPump + pFans;
+      const sysCop = qCoolKw / totalKw;
+      const safe = (maxValve <= 90.0) && (peakTemp <= 26.5);
+
+      return { pChiller, pTower, pPump, pFans, totalKw, sysCop, valves, temps, maxValve, peakTemp, safe, qCoolKw };
+    }
+
+    function findOptimalJointSetpoint(loadPct, tWb) {
+      let best = null;
+      for (let t = 7.0; t <= 14.001; t += 0.5) {
+        for (let dp = 0.20; dp <= 1.201; dp += 0.05) {
+          const ev = evaluateChillerPlant(t, dp, loadPct, tWb);
+          if (ev.safe) {
+            if (!best || ev.totalKw < best.ev.totalKw) {
+              best = { tChws: Math.round(t * 10) / 10, dp: Math.round(dp * 100) / 100, ev };
+            }
+          }
+        }
+      }
+      if (!best) {
+        return { tChws: 7.5, dp: 1.15 };
+      }
+      return { tChws: best.tChws, dp: best.dp };
+    }
+
+    function solveChiller() {
+      const base = evaluateChillerPlant(7.5, 1.00, chillerState.loadPct, chillerState.tWb);
+      const cur = evaluateChillerPlant(chillerState.tChws, chillerState.dp, chillerState.loadPct, chillerState.tWb);
+      chillerState.baseRes = base;
+      chillerState.evalRes = cur;
+
+      const pctSave = ((base.totalKw - cur.totalKw) / base.totalKw) * 100.0;
+      document.getElementById('kpi-chiller-kw').textContent = cur.totalKw.toFixed(1) + ' kW';
+      document.getElementById('kpi-chiller-save').textContent =
+        `${pctSave >= 0 ? pctSave.toFixed(1) + '% saved' : Math.abs(pctSave).toFixed(1) + '% higher'} vs 7.5°C / 1.0 bar baseline`;
+      document.getElementById('kpi-chiller-cop').textContent = cur.sysCop.toFixed(2);
+
+      const vEl = document.getElementById('kpi-chiller-valve');
+      vEl.textContent = cur.maxValve.toFixed(1) + '%';
+      vEl.style.color = cur.maxValve > 90.0 ? 'var(--accent-rose)' : 'var(--accent-amber)';
+
+      const tEl = document.getElementById('kpi-chiller-tpeak');
+      tEl.textContent = cur.peakTemp.toFixed(1) + ' °C';
+      tEl.style.color = cur.peakTemp > 26.5 ? 'var(--accent-rose)' : 'var(--accent-emerald)';
+
+      const gEl = document.getElementById('kpi-chiller-guard');
+      if (cur.safe) {
+        gEl.textContent = 'Safe (≤ 26.5 °C margin)';
+      } else if (cur.peakTemp > 27.0) {
+        gEl.textContent = 'ALARM: > 27.0 °C Limit!';
+      } else {
+        gEl.textContent = 'Guardrail Warning (>90% / >26.5°C)';
+      }
+
+      document.getElementById('chiller-insight').innerHTML = cur.safe
+        ? `<strong>Engineering Takeaway:</strong> Operating at T<sub>chws</sub> = ${chillerState.tChws.toFixed(1)}&deg;C and &Delta;P = ${chillerState.dp.toFixed(2)} bar achieves <strong>${cur.totalKw.toFixed(1)} kW</strong> (COP ${cur.sysCop.toFixed(2)}, <strong>${pctSave.toFixed(1)}%</strong> savings vs. fixed plant) while holding worst valve at ${cur.maxValve.toFixed(1)}% (&le;90%) and peak rack hot-spot at ${cur.peakTemp.toFixed(1)}&deg;C (&le;26.5&deg;C safety margin).`
+        : `<strong>Safety Guardrail Triggered:</strong> Current setpoint breaches the hydraulic (&le;90% valve) or thermal (&le;26.5&deg;C margin) boundary! Click <em>Auto-Optimize</em> to jump directly to the constrained global optimum.`;
+
+      drawChillerPower();
+      drawChillerValves();
+    }
+
+    function drawChillerPower() {
+      const canvas = document.getElementById('canvas-chiller-power');
+      if (!canvas || !chillerState.evalRes) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const base = chillerState.baseRes;
+      const cur = chillerState.evalRes;
+      const pad = { l: 48, r: 22, t: 24, b: 36 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const maxKw = Math.max(base.totalKw, cur.totalKw) * 1.18;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxKw * i) / 4;
+        const y = pad.t + ph - (val / maxKw) * ph;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(val) + ' kW', pad.l - 6, y + 3);
+      }
+
+      const cols = [
+        { label: 'Fixed Baseline (7.5°C / 1.0 bar)', data: base, cx: pad.l + pw * 0.28 },
+        { label: `Active (${chillerState.tChws.toFixed(1)}°C / ${chillerState.dp.toFixed(2)} bar)`, data: cur, cx: pad.l + pw * 0.72 }
+      ];
+      const barW = Math.min(76, pw * 0.24);
+      const parts = [
+        { key: 'pChiller', color: '#38bdf8' },
+        { key: 'pTower',   color: '#2dd4bf' },
+        { key: 'pPump',    color: '#fbbf24' },
+        { key: 'pFans',    color: '#a78bfa' }
+      ];
+
+      cols.forEach(col => {
+        let accY = pad.t + ph;
+        parts.forEach(pt => {
+          const segH = (col.data[pt.key] / maxKw) * ph;
+          accY -= segH;
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(col.cx - barW / 2, accY, barW, segH);
+        });
+        ctx.font = '700 12px JetBrains Mono, monospace';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.textAlign = 'center';
+        ctx.fillText(col.data.totalKw.toFixed(1) + ' kW', col.cx, accY - 7);
+
+        ctx.font = '600 10.5px Inter, sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(col.label, col.cx, h - 12);
+      });
+    }
+
+    function drawChillerValves() {
+      const canvas = document.getElementById('canvas-chiller-valves');
+      if (!canvas || !chillerState.evalRes) return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const cur = chillerState.evalRes;
+      const pad = { l: 40, r: 42, t: 20, b: 30 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      // Grid lines (Left axis: 0-100% valve; Right axis: 20-30 degC)
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1;
+      for (let pct = 0; pct <= 100; pct += 25) {
+        const y = pad.t + ph - (pct / 100) * ph;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'right';
+        ctx.fillText(pct + '%', pad.l - 5, y + 3);
+        const deg = 20 + (pct / 100) * 10;
+        ctx.textAlign = 'left';
+        ctx.fillText(deg.toFixed(0) + '°C', w - pad.r + 5, y + 3);
+      }
+
+      const slotW = pw / CHILLER_ZONES.length;
+      const barW = Math.max(10, slotW * 0.44);
+
+      // Valve bars
+      cur.valves.forEach((v, i) => {
+        const cx = pad.l + slotW * (i + 0.5);
+        const bh = (v / 100.0) * ph;
+        ctx.fillStyle = v > 90.0 ? 'rgba(251,113,133,0.78)' : 'rgba(56,189,248,0.68)';
+        ctx.fillRect(cx - barW / 2, pad.t + ph - bh, barW, bh);
+
+        ctx.font = '600 10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'center';
+        ctx.fillText(CHILLER_ZONES[i].id, cx, h - 10);
+      });
+
+      // 90% valve hard limit dashed line
+      const yCap = pad.t + ph - 0.90 * ph;
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yCap);
+      ctx.lineTo(w - pad.r, yCap);
+      ctx.stroke();
+      ctx.restore();
+
+      // 26.5 degC safety margin line (maps 20..30 degC -> 0..100%)
+      const yTempCap = pad.t + ph - ((26.5 - 20.0) / 10.0) * ph;
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yTempCap);
+      ctx.lineTo(w - pad.r, yTempCap);
+      ctx.stroke();
+      ctx.restore();
+
+      // Cabinet temperature polyline (right axis 20..30 degC)
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      cur.temps.forEach((t, i) => {
+        const cx = pad.l + slotW * (i + 0.5);
+        const y = pad.t + ph - (Math.max(0, Math.min(10, t - 20.0)) / 10.0) * ph;
+        if (i === 0) ctx.moveTo(cx, y);
+        else ctx.lineTo(cx, y);
+      });
+      ctx.stroke();
+
+      cur.temps.forEach((t, i) => {
+        const cx = pad.l + slotW * (i + 0.5);
+        const y = pad.t + ph - (Math.max(0, Math.min(10, t - 20.0)) / 10.0) * ph;
+        ctx.fillStyle = t > 26.5 ? '#fb7185' : '#34d399';
+        ctx.beginPath();
+        ctx.arc(cx, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function syncChillerControls() {
+      document.getElementById('chiller-tchws').value = chillerState.tChws;
+      document.getElementById('val-chiller-tchws').textContent = chillerState.tChws.toFixed(1) + ' °C';
+      document.getElementById('chiller-dp').value = chillerState.dp;
+      document.getElementById('val-chiller-dp').textContent = chillerState.dp.toFixed(2) + ' bar';
+      document.getElementById('chiller-load').value = chillerState.loadPct;
+      document.getElementById('val-chiller-load').textContent = chillerState.loadPct + '%';
+      document.getElementById('chiller-twb').value = chillerState.tWb;
+      document.getElementById('val-chiller-twb').textContent = chillerState.tWb.toFixed(1) + ' °C';
+      solveChiller();
+    }
+
+    ['chiller-tchws', 'chiller-dp', 'chiller-load', 'chiller-twb'].forEach(id => {
+      document.getElementById(id).addEventListener('input', e => {
+        clearPresetHighlight('#chiller-presets');
+        const v = parseFloat(e.target.value);
+        if (id === 'chiller-tchws') chillerState.tChws = v;
+        if (id === 'chiller-dp') chillerState.dp = v;
+        if (id === 'chiller-load') chillerState.loadPct = Math.round(v);
+        if (id === 'chiller-twb') chillerState.tWb = v;
+        syncChillerControls();
+      });
+    });
+
+    document.querySelectorAll('#chiller-presets .preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#chiller-presets .preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        chillerState.mode = mode;
+        if (mode === 'source') {
+          chillerState.tChws = 9.0;
+          chillerState.dp = 0.95;
+        } else if (mode === 'terminal') {
+          chillerState.tChws = 8.5;
+          chillerState.dp = 0.55;
+        } else {
+          const opt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
+          chillerState.tChws = opt.tChws;
+          chillerState.dp = opt.dp;
+        }
+        syncChillerControls();
+      });
+    });
+
+    document.getElementById('btn-chiller-auto').addEventListener('click', () => {
+      const opt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
+      chillerState.tChws = opt.tChws;
+      chillerState.dp = opt.dp;
+      document.querySelectorAll('#chiller-presets .preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === 'joint');
+      });
+      syncChillerControls();
+    });
+
     // Redraw on resize
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -4986,6 +5932,10 @@
         drawRLConv();
         drawHVACTemp();
         drawHVACPower();
+        drawVCIBFunnel();
+        drawVCIBMDL();
+        drawChillerPower();
+        drawChillerValves();
       }, 80);
     });
 
@@ -4995,6 +5945,11 @@
     syncVNiFControls();
     syncRLControls();
     syncHVACControls();
+    syncVCIBControls();
+    const initOpt = findOptimalJointSetpoint(chillerState.loadPct, chillerState.tWb);
+    chillerState.tChws = initOpt.tChws;
+    chillerState.dp = initOpt.dp;
+    syncChillerControls();
   })();
   </script>
 </body>
